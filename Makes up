@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MO MakeUp e Variedades</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: white;
+    }header {
+  text-align: center;
+  padding: 30px;
+  font-size: 2em;
+  color: #ff00cc;
+  text-shadow: 0 0 10px #ff00cc, 0 0 20px #ff00cc;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background: #111;
+  padding: 10px;
+}
+
+nav a {
+  color: #00ffff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.banner {
+  text-align: center;
+  padding: 50px 20px;
+  background: linear-gradient(45deg, #ff00cc, #3333ff);
+}
+
+.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: #111;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 0 10px #00ffff;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #ff00cc;
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.carrinho {
+  position: fixed;
+  right: 0;
+  top: 0;
+  background: #111;
+  width: 250px;
+  height: 100%;
+  padding: 15px;
+  box-shadow: -2px 0 10px #000;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #111;
+}
+
+  </style>
+</head>
+<body><header>
+  MO MakeUp ✨
+</header><nav>
+  <a href="#">Início</a>
+  <a href="#produtos">Produtos</a>
+</nav><section class="banner">
+  <h1>Sua beleza, seu brilho ✨</h1>
+  <p>Compre online com facilidade</p>
+</section><section id="produtos" class="produtos">
+  <div class="card">
+    <h3>Batom Matte</h3>
+    <p>R$ 15</p>
+    <button class="btn" onclick="addCarrinho('Batom Matte',15)">Adicionar</button>
+  </div>  <div class="card">
+    <h3>Paleta de Sombras</h3>
+    <p>R$ 35</p>
+    <button class="btn" onclick="addCarrinho('Paleta',35)">Adicionar</button>
+  </div>  <div class="card">
+    <h3>Kit Pincéis</h3>
+    <p>R$ 40</p>
+    <button class="btn" onclick="addCarrinho('Pincéis',40)">Adicionar</button>
+  </div>
+</section><div class="carrinho">
+  <h3>Carrinho 🛒</h3>
+  <ul id="lista"></ul>
+  <p>Total: R$ <span id="total">0</span></p>
+  <button class="btn" onclick="finalizarCompra()">Finalizar (WhatsApp)</button>
+</div><footer>
+  <p>Instagram: @mo.makeup</p>
+</footer><script>
+  let total = 0;
+  let itens = [];
+
+  function addCarrinho(nome, preco) {
+    itens.push(nome);
+    total += preco;
+
+    document.getElementById("total").innerText = total;
+
+    let li = document.createElement("li");
+    li.innerText = nome;
+    document.getElementById("lista").appendChild(li);
+  }
+
+  function finalizarCompra() {
+    let mensagem = `Pedido:%0A${itens.join('%0A')}%0ATotal: R$ ${total}`;
+    window.open(`https://wa.me/5592999999999?text=${mensagem}`);
+  }
+</script></body>
+</html>
